@@ -31,6 +31,15 @@ before(async () => {
   fs.writeFileSync(path.join(docs, 'broken.html'), 'fallback');
   fs.writeFileSync(path.join(docs, '.secret'), 'x');
   fs.writeFileSync(path.join(root, 'outside.md'), 'outside');
+  const odd = path.join(root, 'odd');
+  fs.mkdirSync(path.join(odd, '.git'), { recursive: true });
+  fs.writeFileSync(path.join(odd, '.git', 'config'), 'dotfile-content');
+  fs.writeFileSync(path.join(odd, '.hidden.md'), 'dotfile-content');
+  fs.writeFileSync(path.join(odd, '100%.md'), 'percent-one');
+  fs.writeFileSync(path.join(odd, 'a%20b.md'), 'percent-two');
+  fs.symlinkSync('loop', path.join(odd, 'loop'));
+  for (const name of ['silent.html', 'once.html', 'cwd.html']) fs.writeFileSync(path.join(odd, name), 'original');
+  fs.writeFileSync(path.join(root, 'gen.js'), "require('fs').writeFileSync(process.argv[2], 'from-config-dir')");
   const write = (js) => [process.execPath, '-e', js, '{output}'];
   const config = parseConfig({
     site: { title: 'My <Site>', footer: 'foot', timeZone: 'Asia/Tokyo' },
@@ -42,11 +51,19 @@ before(async () => {
     sections: [
       { key: 'docs', label: '文書', dir: 'docs' },
       { key: 'gone', label: '無い', dir: 'gone' },
+      { key: 'odd', label: '特殊', dir: 'odd' },
       { key: 'secret', label: 'HiddenSection', dir: 'docs', hidden: true },
     ],
     generators: [
       { section: 'docs', path: 'live.html', command: write("fs.writeFileSync(process.argv[1], 'fresh')") },
       { section: 'docs', path: 'broken.html', command: write('process.exit(1)') },
+      { section: 'odd', path: 'silent.html', command: write('0') },
+      {
+        section: 'odd',
+        path: 'once.html',
+        command: write("const m='once.flag'; if (!fs.existsSync(m)) { fs.writeFileSync(m, ''); fs.writeFileSync(process.argv[1], 'first'); }"),
+      },
+      { section: 'odd', path: 'cwd.html', command: [process.execPath, 'gen.js', '{output}'] },
     ],
   }, root);
   server = createApp(config).listen(0, '127.0.0.1');
@@ -123,4 +140,44 @@ test('formatVersion pads to the display form', () => {
   assert.equal(formatVersion('0.1.0'), 'v00.01.00');
   assert.equal(formatVersion('1.12.3'), 'v01.12.03');
   assert.equal(formatVersion('0.0.0'), '開発版');
+});
+
+test('an unreadable entry or an impossible name does not break the page', async () => {
+  const list = await get('/browse/odd');
+  assert.equal(list.status, 200);
+  assert.ok(list.body.includes('loop'));
+  assert.equal((await get('/view/odd/loop')).status, 404);
+  assert.equal((await get(`/view/odd/${'x'.repeat(300)}`)).status, 404);
+});
+
+test('file names containing % open from their listed links', async () => {
+  const { body } = await get('/browse/odd');
+  const hrefs = [...body.matchAll(/<li><a href="([^"]+)"/g)].map((m) => m[1]).filter((h) => h.includes('%25'));
+  assert.equal(hrefs.length, 2);
+  const pages = await Promise.all(hrefs.map(get));
+  assert.ok(pages.some((p) => p.body.includes('percent-one')) && pages.some((p) => p.body.includes('percent-two')));
+});
+
+test('errors never show internals', async () => {
+  const { status, body } = await get('/view/odd/%E0%A4%A');
+  assert.equal(status, 400);
+  assert.ok(!body.includes('node_modules') && body.includes('class="brand"'));
+});
+
+test('dotfiles cannot be opened by URL', async () => {
+  for (const p of ['/raw/odd/.git/config', '/view/odd/.hidden.md', '/raw/odd/.hidden.md', '/browse/odd/.git']) {
+    const { status, body } = await get(p);
+    assert.equal(status, 404, p);
+    assert.ok(!body.includes('dotfile-content'), p);
+  }
+});
+
+test('a generator that writes nothing falls back instead of serving an error or stale output', async () => {
+  assert.equal((await get('/raw/odd/silent.html')).body, 'original');
+  assert.equal((await get('/raw/odd/once.html')).body, 'first');
+  assert.equal((await get('/raw/odd/once.html')).body, 'original');
+});
+
+test('generator commands run in the config folder', async () => {
+  assert.equal((await get('/raw/odd/cwd.html')).body, 'from-config-dir');
 });

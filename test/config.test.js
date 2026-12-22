@@ -84,3 +84,19 @@ test('a missing config file explains what to do', () => {
 test('the bundled example config is valid', () => {
   assert.ok(loadConfig(path.join(__dirname, '..', 'config.example.json')).sections.length > 0);
 });
+
+test('a trailing slash in dir does not change the resolved folder', () => {
+  const dirOf = (dir) => parseConfig({ sections: [{ key: 'a', label: 'A', dir }] }, '/base').sections[0].dir;
+  assert.equal(dirOf('~/docs/'), path.join(os.homedir(), 'docs'));
+  assert.equal(dirOf('~/'), os.homedir());
+  assert.equal(dirOf('notes/'), '/base/notes');
+});
+
+test('generator paths must be plain relative paths and unique', () => {
+  const sections = [{ key: 'a', label: 'A', dir: '/a' }];
+  const gen = (p) => ({ section: 'a', path: p, command: ['x', '{output}'] });
+  for (const p of ['/x.html', './x.html', 'a/../x.html', 'a//x.html', 'a/']) {
+    assert.match(errorOf({ sections, generators: [gen(p)] }), /generators\[0\]\.path/, p);
+  }
+  assert.match(errorOf({ sections, generators: [gen('x.html'), gen('x.html')] }), /generators\[1\].*重複/);
+});

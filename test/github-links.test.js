@@ -129,3 +129,15 @@ test('rewriteGithubHref targets the configured branch', () => {
   assert.equal(rewriteGithubHref(href, REPO_MAP, 'master'), '/view/tasks/TASKS.md');
   assert.equal(rewriteGithubHref(href, REPO_MAP), null);
 });
+
+test('rewriteGithubHref supports branch names containing a slash', () => {
+  const href = 'https://github.com/example-org/tasks/blob/release/v1/a/b.md';
+  assert.equal(rewriteGithubHref(href, REPO_MAP, 'release/v1'), '/view/tasks/a/b.md');
+  assert.equal(rewriteGithubHref(href, REPO_MAP, 'release'), '/view/tasks/v1/a/b.md');
+  assert.equal(rewriteGithubHref(href, REPO_MAP, 'release/v2'), null);
+});
+
+test('rewriteGithubHref leaves dotfile links on GitHub because the portal does not serve them', () => {
+  const href = 'https://github.com/example-org/tasks/blob/main/.github/workflows/ci.yml';
+  assert.equal(rewriteGithubHref(href, REPO_MAP), null);
+});
