@@ -1,0 +1,82 @@
+  :root {
+    --bg: #0f1420; --panel: #161d2e; --border: #2a3350; --text: #e6e9f2;
+    --muted: #8b93ab; --accent: #6c8dfa; --accent-2: #3f6df0;
+    --link: #8fb0ff; --link-visited: #c3a6ff; --link-hover: #b4c8ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    padding: 16px 24px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  header a.brand { color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+  header nav { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  header nav a {
+    color: var(--muted); text-decoration: none; font-size: 0.85rem;
+    padding: 6px 10px; border-radius: 8px; border: 1px solid transparent;
+  }
+  header nav a:hover { color: var(--text); border-color: var(--border); }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px; }
+  .crumbs { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .card {
+    display: block; background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; text-decoration: none; color: var(--text); transition: border-color .15s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card .icon { font-size: 1.6rem; }
+  .card h3 { margin: 8px 0 4px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+  .card .count { margin-top: 10px; font-size: 0.78rem; color: var(--accent); }
+  ul.filelist { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  ul.filelist li { border-bottom: 1px solid var(--border); }
+  ul.filelist li:last-child { border-bottom: none; }
+  ul.filelist a {
+    display: flex; align-items: center; gap: 10px; padding: 12px 16px; color: var(--text);
+    text-decoration: none; background: var(--panel);
+  }
+  ul.filelist a:hover { background: #1c2440; }
+  ul.filelist .meta { margin-left: auto; color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+  .empty { color: var(--muted); padding: 24px; text-align: center; border: 1px dashed var(--border); border-radius: 12px; }
+  .doc-actions { margin-bottom: 16px; }
+  .doc-actions a {
+    display: inline-block; background: var(--accent-2); color: white; text-decoration: none;
+    padding: 8px 14px; border-radius: 8px; font-size: 0.85rem;
+  }
+  .md-body { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .md-body h1, .md-body h2, .md-body h3 { border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .md-body code { background: #0b0f1a; padding: 2px 6px; border-radius: 4px; }
+  .md-body pre { background: #0b0f1a; padding: 12px; border-radius: 8px; overflow-x: auto; }
+  .md-body a { color: var(--link); text-underline-offset: 2px; }
+  .md-body a:visited { color: var(--link-visited); }
+  .md-body a:hover { color: var(--link-hover); }
+  .md-body table { border-collapse: collapse; width: 100%; }
+  .md-toc { background: #0b0f1a; border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; margin-bottom: 16px; }
+  .md-toc-title { font-weight: bold; margin-bottom: 4px; }
+  .md-toc ul { list-style: none; margin: 0; padding: 0; }
+  .md-toc li.toc-l3 { padding-left: 1.5em; }
+  .md-numbered { counter-reset: sec tsec; }
+  .md-numbered h2 { counter-increment: sec; counter-reset: subsec; }
+  .md-numbered h3 { counter-increment: subsec; }
+  .md-numbered h2::before { content: counter(sec) ". "; }
+  .md-numbered h3::before { content: counter(sec) "." counter(subsec) " "; }
+  .md-numbered .md-toc li.toc-l2 { counter-increment: tsec; counter-reset: tsub; }
+  .md-numbered .md-toc li.toc-l3 { counter-increment: tsub; }
+  .md-numbered .md-toc li.toc-l2 a::before { content: counter(tsec) ". "; }
+  .md-numbered .md-toc li.toc-l3 a::before { content: counter(tsec) "." counter(tsub) " "; }
+  .md-body th, .md-body td { border: 1px solid var(--border); padding: 6px 10px; }
+  .csv-note { color: var(--muted); font-size: 0.85rem; margin: 0 0 8px; }
+  .csv-wrap { overflow: auto; max-height: 80vh; border: 1px solid var(--border); border-radius: 12px; }
+  .csv-table { border-collapse: collapse; font-size: 0.85rem; white-space: nowrap; }
+  .csv-table th, .csv-table td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 4px 10px; }
+  .csv-table th { position: sticky; top: 0; background: #1c2440; text-align: left; }
+  .csv-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .csv-table tbody tr:nth-child(even) { background: var(--panel); }
+  .csv-table tr.highlight td { background: #3a2f12; }
+  footer { text-align: center; color: var(--muted); font-size: 0.78rem; padding: 24px; }

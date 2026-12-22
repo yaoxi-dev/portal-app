@@ -1,0 +1,25 @@
+{
+  "site": {
+    "title": "Portal",
+    "icon": "🏡",
+    "footer": "",
+    "timeZone": "Asia/Tokyo"
+  },
+  "links": [
+    {
+      "label": "サンプルアプリ",
+      "icon": "🔗",
+      "url": "https://example.com/",
+      "desc": "ほかのアプリやサイトへのリンク"
+    }
+  ],
+  "sections": [
+    {
+      "key": "documents",
+      "label": "資料",
+      "icon": "📄",
+      "dir": "./examples/documents",
+      "desc": "フォルダの中身を閲覧する"
+    }
+  ]
+}

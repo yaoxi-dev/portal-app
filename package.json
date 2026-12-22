@@ -1,0 +1,19 @@
+{
+  "name": "portal-app",
+  "version": "0.0.0",
+  "description": "フォルダの閲覧とアプリへのリンク集を、設定ファイルだけで組み立てる個人用ポータル",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "server.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node server.js --check",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "marked": "^12.0.2",
+    "mermaid": "^11.4.1"
+  }
+}

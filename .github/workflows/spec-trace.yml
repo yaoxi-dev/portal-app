@@ -1,0 +1,25 @@
+# 仕様書の置き場所と、振る舞いの変更に合わせた仕様書の更新を検査する。
+# 検査スクリプトは .github/scripts/spec-trace-check.sh。
+name: spec-trace
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  spec-trace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 仕様書の置き場所・書き方
+        run: bash .github/scripts/spec-trace-check.sh layout
+      - name: 振る舞いの変更と仕様書の更新
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_REF: ${{ github.base_ref }}
+        run: bash .github/scripts/spec-trace-check.sh pr --base "origin/$BASE_REF"
