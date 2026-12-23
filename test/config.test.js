@@ -18,6 +18,7 @@ const errorOf = (raw) => {
 
 test('an empty config gets the documented defaults', () => {
   assert.deepEqual(parseConfig({}, '/base'), {
+    server: { allowedHosts: [] },
     site: { title: 'Portal', icon: '🏡', footer: '', timeZone: 'Asia/Tokyo' },
     github: { rewriteLinks: true, branch: 'main', scanDepth: 3 },
     csv: { highlight: [] },
@@ -99,4 +100,13 @@ test('generator paths must be plain relative paths and unique', () => {
     assert.match(errorOf({ sections, generators: [gen(p)] }), /generators\[0\]\.path/, p);
   }
   assert.match(errorOf({ sections, generators: [gen('x.html'), gen('x.html')] }), /generators\[1\].*重複/);
+});
+
+test('allowed hosts are plain host names or IP addresses', () => {
+  const allowedHosts = ['portal.example.com', 'myserver', '192.0.2.10', '[2001:db8::1]'];
+  assert.deepEqual(parseConfig({ server: { allowedHosts } }, '/base').server.allowedHosts, allowedHosts);
+  for (const v of ['https://portal.example.com', 'portal.example.com:8443', 'a/b', '*', '*.example.com', '', ' a', 1, '2001:db8::1']) {
+    assert.match(errorOf({ server: { allowedHosts: ['ok', v] } }), /server\.allowedHosts/, String(v));
+  }
+  assert.match(errorOf({ server: { allowedHosts: 'portal.example.com' } }), /server\.allowedHosts/);
 });

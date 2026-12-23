@@ -13,7 +13,7 @@
 ## 構成
 
 - `server.js`: 起動。`lib/config.js`: 設定の読み込みと検証。`lib/app.js`: 画面
-- `lib/md-toc.js`・`lib/csv-view.js`・`lib/github-links.js`・`lib/generators.js`: 各機能
+- `lib/md-toc.js`・`lib/csv-view.js`・`lib/github-links.js`・`lib/generators.js`: 各機能。`lib/security.js`: 応答の制限とホスト名の判定
 
 ## 扱うデータ
 
@@ -21,7 +21,7 @@
 
 ## 重要なロジック(テストを先に書く対象)
 
-- `lib/config.js`の検証、`lib/files.js`の`safeResolve`(フォルダの外に出さない)
+- `lib/config.js`の検証、`lib/files.js`の`safeResolve`・`isRealPathInside`(フォルダの外に出さない)、`lib/security.js`(スクリプトの制限・ホスト名の判定)
 - `lib/csv-view.js`の読み取り、`lib/github-links.js`の書き換え
 
 ## してはいけないこと

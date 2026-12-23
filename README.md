@@ -19,6 +19,8 @@ npm run check                        # 設定ファイルの検証だけを行�
 npm start                            # http://127.0.0.1:8899/
 ```
 
+`localhost`以外の名前(リバースプロキシやVPNのホスト名など)で開くときは、設定ファイルの`server.allowedHosts`にその名前を書く。
+
 設定ファイルの場所・ポート・待ち受けアドレスは、環境変数`PORTAL_CONFIG`・`PORT`・`HOST`で変えられる。設定項目の一覧は[仕様書](docs/spec.md)の3章。
 
 ## 構成
