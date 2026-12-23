@@ -31,3 +31,7 @@ npm start                            # http://127.0.0.1:8899/
 - [examples/](examples/): 設定ファイルの見本が使う文書
 
 変更履歴: [CHANGELOG.md](CHANGELOG.md)
+
+脆弱性の連絡先: [SECURITY.md](SECURITY.md)
+
+ライセンス: [MIT](LICENSE)

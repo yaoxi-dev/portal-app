@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "フォルダの閲覧とアプリへのリンク集を、設定ファイルだけで組み立てる個人用ポータル",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "main": "server.js",
   "engines": {
     "node": ">=22"
