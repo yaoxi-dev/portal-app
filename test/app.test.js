@@ -137,8 +137,8 @@ test('generated files are rebuilt on each read, leave the original alone, and fa
 });
 
 test('formatVersion pads to the display form', () => {
-  assert.equal(formatVersion('0.1.0'), 'v00.01.00');
-  assert.equal(formatVersion('1.12.3'), 'v01.12.03');
+  assert.equal(formatVersion('0.1.0'), 'v0.01.00');
+  assert.equal(formatVersion('1.12.3'), 'v1.12.03');
   assert.equal(formatVersion('0.0.0'), '開発版');
 });
 

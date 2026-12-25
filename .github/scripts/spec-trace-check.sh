@@ -10,7 +10,7 @@ set -uo pipefail
 SPEC_FILES=(docs/requirements.md docs/spec.md docs/design.md)
 # 仕様書以外で、振る舞いに関わらないとみなすパス(これだけを変えたPRは仕様書の確認不要)
 NON_BEHAVIOR_RE='^(docs/|\.github/|README\.md$|CHANGELOG\.md$|CLAUDE\.md$|AGENTS\.md$|LICENSE|\.gitignore$)'
-VERSION_RE='v[0-9]{2}\.[0-9]{2}\.[0-9]{2}'
+VERSION_RE='v[0-9]{1,2}\.[0-9]{2}\.[0-9]{2}'
 # 見出しとしての改訂履歴だけを対象にする(「変更履歴を表示する機能」等の本文は対象外)
 HISTORY_RE='^#+[[:space:]].*(改訂履歴|変更履歴)'
 
@@ -22,7 +22,7 @@ usage: spec-trace-check [-C DIR] layout
 
   -C              対象リポジトリ内のディレクトリ(省略時: カレントディレクトリ)
   layout          仕様書(docs/requirements.md・docs/spec.md・docs/design.md)が1つ以上あるか、
-                  仕様書に vXX.YY.ZZ 形式の版番号や「改訂履歴」「変更履歴」を書いていないか
+                  仕様書に vX.YY.ZZ 形式の版番号や「改訂履歴」「変更履歴」を書いていないか
   pr              BASE...HEAD の差分を検査する。仕様書以外(docs/・README・CHANGELOG等を除く)を
                   変えていて仕様書を変えていない場合、PR本文に「仕様書: 変更なし(理由)」の行が必要。
                   「仕様書: 更新あり」と書いたのに仕様書を変えていない場合もエラー
