@@ -4,7 +4,7 @@ const path = require('path');
 const { ConfigError, loadConfig } = require('./lib/config');
 const { createApp } = require('./lib/app');
 
-const PORT = process.env.PORT || 8899;
+const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
 const CONFIG_PATH = path.resolve(process.env.PORTAL_CONFIG || path.join(__dirname, 'config.json'));
 
