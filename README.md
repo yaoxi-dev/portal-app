@@ -22,7 +22,7 @@ Node.js 22以上が必要。
 npm ci
 cp config.example.json config.json   # links と sections を自分の環境に合わせて書き換える
 npm run check                        # 設定ファイルの検証だけを行う
-npm start                            # http://127.0.0.1:8899/
+npm start                            # 起動する。開くURLが表示される
 ```
 
 `localhost`以外の名前(リバースプロキシやVPNのホスト名など)で開くときは、設定ファイルの`server.allowedHosts`にその名前を書く。

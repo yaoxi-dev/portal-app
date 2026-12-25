@@ -72,11 +72,11 @@ after(() => {
 });
 
 test('only loopback names and the configured hosts are served, on any port', async () => {
-  for (const host of ['localhost', 'LOCALHOST:8899', '127.0.0.1:1', '[::1]', '[::1]:8899',
+  for (const host of ['localhost', 'LOCALHOST:3000', '127.0.0.1:1', '[::1]', '[::1]:3000',
     'portal.example.com', 'PORTAL.example.com:8443', 'portal.example.com.', '192.0.2.10:80', '[2001:db8::1]:8443']) {
     assert.equal((await get('/', host)).status, 200, host);
   }
-  for (const host of ['evil.example', 'portal.example.com.evil.example', 'evil.example:8899', 'sub.portal.example.com',
+  for (const host of ['evil.example', 'portal.example.com.evil.example', 'evil.example:3000', 'sub.portal.example.com',
     'localhost.evil.example', 'localhost@evil.example', '192.0.2.11', '', 'localhost:80:80', '[::1', '::1']) {
     for (const p of ['/', '/raw/docs/note.txt', '/vendor/mermaid.min.js']) {
       const { status, body } = await get(p, host);
